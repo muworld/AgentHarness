@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     model: str = "deepseek/deepseek-chat"
     api_base: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    bailian_workspace_id: str = ""
     max_steps: int = 10
     max_tool_calls: int = 20
     timeout: int = 120

@@ -23,6 +23,29 @@
 
 第一阶段只安装开发工具、LangGraph 和模型依赖。数据库服务、容器和前端都不影响本地问答。
 
+## 百炼模型选择与免费额度
+
+直接运行 `harness` 打开主菜单。用 ↑ / ↓ 移动，回车打开当前项。按 Esc 可从模型选择返回主菜单，在主菜单按 Esc 退出。
+
+在 `.env` 中配置 `DASHSCOPE_API_KEY` 和该 Key 所属北京业务空间的 `AGENT_BAILIAN_WORKSPACE_ID`。模型目录仅列出百炼标记为支持工具调用的文本模型，模型能否调用取决于当前 Key 的权限。已知模型 Code 时，可以直接用 `--model`，也可以把 `AGENT_MODEL` 设为 `bailian/<模型 Code>` 作为默认模型。[百炼模型列表 API](https://help.aliyun.com/zh/model-studio/list-models)
+
+在项目目录运行 `harness models`，或在主菜单选择 `models`，会列出支持工具调用且仍有免费额度的百炼文本模型，按剩余额度降序排列。用 ↑ / ↓ 移动，回车确认并保存到 `.env` 的 `AGENT_MODEL`，供后续 `chat` 和 `run` 使用。按 Esc 返回。仅查看列表可以用 `harness models --list`，查看账号下各模型类型的免费额度可用 `harness quota`。临时切换仍可使用 `--model` 或 `harness chat --pick-model`。系统环境变量中的 `AGENT_MODEL` 优先于 `.env`。
+
+~~~powershell
+harness models
+harness models --list
+harness chat --pick-model
+harness chat --model bailian/qwen-plus
+~~~
+
+模型列表的免费额度和 `quota` 命令都使用阿里云官方 `bl` CLI 的控制台登录会话。安装后用与当前 API Key 对应的百炼账号登录。`quota` 还会显示到期时间和用完即停状态。省略模型 Code 时列出仍有余额的模型，指定模型时也会查询额度用尽或过期的记录。[安装与鉴权](https://help.aliyun.com/zh/model-studio/cli/installation) · [免费额度命令](https://help.aliyun.com/zh/model-studio/cli/usage-quota) · [北京免费额度页面](https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota)
+
+~~~powershell
+bl auth login --console
+harness quota
+harness quota bailian/qwen-plus
+~~~
+
 ## 第一条可验收的任务
 
 准备两篇虚构的本地笔记，一篇说“项目采用 SQLite，方便单机部署”，另一篇说“未来可能迁移到 PostgreSQL”。提问“项目现在用什么数据库，为什么？”

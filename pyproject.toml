@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-harness"
-version = "0.1.0"
+version = "1.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "langgraph", "litellm", "pydantic", "pydantic-settings", "typer", "rich"
+    "langgraph", "litellm", "pydantic", "pydantic-settings", "typer", "rich", "httpx"
 ]
 
 [project.optional-dependencies]
